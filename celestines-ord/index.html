@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Celestines ord</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Celestines ord</h1>
+
+      <form id="settings" class="panel">
+        <div class="settings-row">
+          <label for="age">Ålder</label>
+          <select id="age" name="age">
+            <option value="0">4–5 år</option>
+            <option value="1" selected>6–7 år</option>
+            <option value="2">8–9 år</option>
+            <option value="3">10–12 år</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Moment</legend>
+          <label class="choice"><input type="checkbox" name="mode" value="paperSpeed" checked> Skriv av så fort du kan på papper</label>
+          <label class="choice"><input type="checkbox" name="mode" value="speed" checked> Skriv av så fort du kan</label>
+          <label class="choice"><input type="checkbox" name="mode" value="paper" checked> Skriv av så fint du kan på papper</label>
+          <label class="choice"><input type="checkbox" name="mode" value="draw" checked> Rita på 45 sekunder</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Bokstäver</legend>
+          <div class="letter-choices">
+            <label class="choice"><input type="radio" name="letterCase" value="upper" checked> VERSALER</label>
+            <label class="choice"><input type="radio" name="letterCase" value="lower"> gemener</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="start">Börja spela</button>
+        <p id="settings-status" class="settings-status" role="status" hidden>Välj minst ett moment.</p>
+      </form>
+
+      <section id="game" class="panel game" aria-labelledby="instruction" hidden>
+        <h2 id="instruction" tabindex="-1"></h2>
+        <p id="prompt" class="word"></p>
+        <p id="timer" class="timer" role="timer" aria-label="Tid" hidden></p>
+
+        <form id="typing" hidden>
+          <label for="answer">Skriv ordet här</label>
+          <input id="answer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="prompt">
+        </form>
+
+        <p class="result" role="status">
+          <span class="result-heading"><span id="result-emoji" aria-hidden="true"></span><span id="result-message"></span></span>
+          <span id="result-time" class="result-time" hidden></span>
+        </p>
+        <button type="button" id="advance"></button>
+        <button type="button" id="back" class="secondary">Till inställningar</button>
+      </section>
+    </main>
+  </body>
+</html>
